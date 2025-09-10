@@ -1,6 +1,4 @@
-import { strict } from 'assert';
 import mongoose from 'mongoose';
-import { type } from 'os';
 
 const fileSchema = new mongoose.Schema({
   fileName: {
@@ -30,14 +28,6 @@ const fileSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
-  expiresAt: {
-    type: Date,
-    default: () => new Date(Date.now() + 24 * 60 * 60 * 1000)
-  }, 
-  passwordHash: {
-    type: String,
-    select : false
-  }
 });
 
 export default mongoose.model('File', fileSchema);
