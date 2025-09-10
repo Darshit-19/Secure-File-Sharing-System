@@ -2,6 +2,7 @@ import express from 'express'
 import { dbConnect } from './config/db.js'
 import userRoutes from './routes/user.routes.js'
 import fileRoutes from './routes/file.routes.js'
+import shareRoutes from './routes/share.routes.js'
 import dotenv from 'dotenv'
 dotenv.config()
 
@@ -15,9 +16,9 @@ app.get('/',(req,res) => {
     res.send('welcome')
 })
 
-
 app.use('/api/auth', userRoutes)
 app.use('/api/file' ,fileRoutes)
+app.use('/api/share',shareRoutes)
 
 app.listen(PORT, () => {
     console.log(`Server started at PORT : ${PORT}`);
