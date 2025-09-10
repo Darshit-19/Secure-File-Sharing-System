@@ -13,7 +13,7 @@ const shareLinkSchema = new mongoose.Schema({
   },
   passwordHash: {
     type: String,
-    select: false, // don’t return by default
+    select: false, 
   },
   expiresAt: {
     type: Date,
