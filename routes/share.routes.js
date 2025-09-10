@@ -4,7 +4,7 @@ import { isAuthenticated } from '../middleware/auth.middleware.js'
 
 const router = express.Router()
 
-router.post('/:fileId', isAuthenticated, createShareLink)
-router.post('/:shareId', accessShareLink)
+router.post('/create/:fileId', isAuthenticated, createShareLink)
+router.post('/access/:shareId', accessShareLink)
 
 export default router
