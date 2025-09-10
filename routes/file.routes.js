@@ -13,7 +13,7 @@ import {
 const router = express.Router();
 
 router.post("/upload", isAuthenticated, upload.single("file"), uploadFile);
-router.get("/download/:fileId", downloadFile);
+router.get("/download/:fileId",isAuthenticated, downloadFile);
 router.get("/my", isAuthenticated, myfiles);
 router.delete("/delete/:fileId", isAuthenticated, deleteFile);
 
